@@ -1,0 +1,64 @@
+books = []
+
+while True:
+    print("1. Add a book")
+    print("2. Show all books")
+    print("3. Find a book")
+    print("4. Delete a book")
+    print("5. Exit")
+
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        title = input("Enter book title: ")
+        author = input("Enter author: ")
+
+        try:
+            year = int(input("Enter publication year: "))
+        except ValueError:
+            print("Invalid year. Please try again.")
+            continue
+
+        book = {
+            "title": title,
+            "author": author,
+            "year": year
+        }
+
+        books.append(book)
+        print("Book added successfully!")
+
+    elif choice == "2":
+        if not books:
+            print("The library is empty.")
+        else:
+            for book in books:
+                print(f"Title: {book['title']}, Author: {book['author']}, Year: {book['year']}")
+
+    elif choice == "3":
+        title = input("Enter book title: ")
+
+        for book in books:
+            if book["title"].lower() == title.lower():
+                print(f"Title: {book['title']}, Author: {book['author']}, Year: {book['year']}")
+                break
+        else:
+            print("Book not found.")
+
+    elif choice == "4":
+        title = input("Enter book title: ")
+
+        for book in books:
+            if book["title"].lower() == title.lower():
+                books.remove(book)
+                print("Book deleted successfully.")
+                break
+        else:
+            print("Book not found.")
+
+    elif choice == "5":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid option. Please try again.")
